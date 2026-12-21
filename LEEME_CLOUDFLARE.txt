@@ -1,0 +1,27 @@
+RYZE FENIX ULTIMATE — CLOUDFLARE PAGES V2
+
+PUBLICACIÓN
+1. Descomprime el ZIP.
+2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Upload assets.
+3. Sube los archivos de esta carpeta (index.html debe estar en la raíz).
+4. Deploy. No hay build command ni framework que configurar.
+
+QUÉ INCLUYE
+- Diseño responsive de estética anime/gaming 3D.
+- Logo Ryze Fenix enviado por el usuario.
+- Tarjetas y perfiles individuales para ELTRUENOZ y TEMIBL3.
+- Identidad visual provisional por creador y logotipos/nombres de plataformas.
+- Pestañas separadas para Twitch Live, Clips, TikTok, YouTube Shorts e Instagram Reels.
+- Linkfly RedesRed166 como enlace principal y Yamucita.
+- Configuración editable en creators.js.
+
+IMPORTANTE SOBRE LOGOS Y PUBLICACIONES
+Las insignias/avatares ET y T3 son identificadores gráficos de diseño, no los logos oficiales subidos por los creadores. Para mostrar los logos oficiales exactos, coloca las imágenes autorizadas en assets y actualiza los bloques de avatar en index.html.
+Los perfiles de redes no proporcionan automáticamente las URLs de cada video. Para reproducir publicaciones concretas, edita creators.js y pega las URLs públicas de cada clip/TikTok/Short/Reel en los campos clips, tiktok, shorts e instagram.
+- Twitch requiere HTTPS y el parámetro parent del dominio. El sitio lo configura automáticamente.
+- Twitch clips y YouTube Shorts se pueden insertar cuando se proporciona el enlace compatible.
+- TikTok e Instagram pueden bloquear iframes o requerir su código oficial de inserción; si ocurre, el botón lleva a la publicación original.
+- No se simula contenido ni se muestran videos falsos.
+
+LICENCIA
+Este paquete personalizado no tiene fecha de vencimiento. Los logos de plataformas, marcas, reproductores y contenidos de terceros siguen sujetos a sus derechos y condiciones de uso.
