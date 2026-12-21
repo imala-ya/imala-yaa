@@ -1,6 +1,7 @@
-// Configuración pública de enlaces de ROJO166.
+/* Configuración opcional de ROJO166.
+   Para mostrar un video específico, pega aquí su URL completa.
+   No pegues contraseñas ni claves privadas. */
 window.ROJO166_CONFIG = {
-  starviosUrl: "https://starvios.com/Rojo166",
-  tiktokProfileUrl: "https://www.tiktok.com/@rojoa166",
+  youtubeVideoUrl: "",
   tiktokVideoUrl: ""
 };
