@@ -1,14 +1,72 @@
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Vite + React + TS</title>
-	</head>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080713">
+  <meta name="description" content="RYZE FENIX ULTIMATE — anime, streams, clips, shorts y creadores.">
+  <title>RYZE FENIX ULTIMATE | Anime • Streams • Clips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid"></div><div class="glow glow-blue"></div><div class="glow glow-purple"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-mark">RF</span><span>RYZE FENIX <b>ULTIMATE</b></span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="nav"><a href="#inicio">Inicio</a><a href="#contenido">Contenido</a><a href="#creadores">Creadores</a><a href="#comunidad">Comunidad</a></nav>
+  </header>
 
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/react-app/main.tsx"></script>
-	</body>
-</html>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> EXPERIENCIA DIGITAL • EDICIÓN ULTIMATE</div>
+        <h1>DESPIERTA TU<br><span>FÉNIX</span></h1>
+        <p>Anime, streams, clips y shorts en una experiencia épica con energía azul y violeta, efectos 3D y tus creadores favoritos.</p>
+        <div class="hero-actions"><a class="btn primary" href="#creadores">EXPLORAR CREADORES <span>↗</span></a><a class="btn ghost" href="#contenido">VER CONTENIDO</a></div>
+        <div class="hero-stats"><div><strong>3D</strong><small>DISEÑO</small></div><div><strong>LIVE</strong><small>STREAMS</small></div><div><strong>∞</strong><small>COMUNIDAD</small></div></div>
+      </div>
+      <div class="hero-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><img src="assets/ryze-fenix-ultimate-logo.webp" alt="Logo Ryze Fenix Ultimate"><div class="art-label">POWER<br>UNLEASHED</div></div>
+    </section>
+
+    <section class="ticker"><div>ANIME ✦ STREAMS ✦ CLIPS ✦ SHORTS ✦ CREATORS ✦ ANIME ✦ STREAMS ✦ CLIPS ✦ SHORTS ✦ CREATORS ✦</div></section>
+
+    <section class="section" id="contenido">
+      <div class="section-heading"><div><span class="eyebrow">TU ZONA DE ENTRETENIMIENTO</span><h2>CONTENIDO <em>ULTIMATE</em></h2></div><p>Accede a directos, videos y contenido vertical desde un solo lugar.</p></div>
+      <div class="content-grid">
+        <article class="feature-card twitch-card"><div class="card-icon">◉</div><span class="tag">EN DIRECTO</span><h3>STREAMS</h3><p>Directos y partidas de la comunidad.</p><a href="#creadores" class="text-link">Ver canales ↗</a></article>
+        <article class="feature-card clips-card"><div class="card-icon">▶</div><span class="tag">MOMENTOS ÉPICOS</span><h3>CLIPS</h3><p>Las mejores jugadas, reacciones y highlights.</p><a href="#creadores" class="text-link">Explorar clips ↗</a></article>
+        <article class="feature-card shorts-card"><div class="card-icon">▣</div><span class="tag">FORMATO VERTICAL</span><h3>SHORTS</h3><p>Videos rápidos para TikTok, Reels y Shorts.</p><a href="#creadores" class="text-link">Ver creadores ↗</a></article>
+      </div>
+    </section>
+
+    <section class="section creator-section" id="creadores">
+      <div class="section-heading"><div><span class="eyebrow">LA COMUNIDAD EN UN SOLO SITIO</span><h2>CREADORES <em>DESTACADOS</em></h2></div><p>Abre sus perfiles o reproduce el contenido disponible aquí.</p></div>
+      <div class="creator-grid">
+        <article class="creator-card">
+          <div class="creator-banner banner-thunder"><span class="creator-symbol">⚡</span><span class="creator-type">STREAMER</span></div>
+          <div class="creator-info"><h3>ELTRUENOZ</h3><p>Twitch · Instagram</p><div class="embed-wrap"><iframe title="Directo de ElTruenoZ en Twitch" data-twitch="eltruenoz" allowfullscreen="true" scrolling="no"></iframe><div class="embed-note">Si no está en directo, abre su canal para ver clips y videos.</div></div><div class="social-links"><a target="_blank" rel="noopener" href="https://www.twitch.tv/eltruenoz/">TWITCH ↗</a><a target="_blank" rel="noopener" href="https://www.instagram.com/ELTRUENOZ/">INSTAGRAM ↗</a></div></div>
+        </article>
+        <article class="creator-card">
+          <div class="creator-banner banner-temi"><span class="creator-symbol">✦</span><span class="creator-type">CREADOR</span></div>
+          <div class="creator-info"><h3>TEMIBL3</h3><p>Twitch · TikTok · YouTube</p><div class="embed-wrap video-embed"><iframe title="Videos de Temibl3 en YouTube" src="https://www.youtube.com/embed?listType=user_uploads&list=tem1bl3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe><div class="embed-note">Reproductor de YouTube. Si no carga, visita el canal.</div></div><div class="social-links"><a target="_blank" rel="noopener" href="https://www.twitch.tv/temibl3/">TWITCH ↗</a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@temi8855">TIKTOK ↗</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@tem1bl3">YOUTUBE ↗</a></div></div>
+        </article>
+        <article class="creator-card linkfly-card">
+          <div class="creator-banner banner-hub"><span class="creator-symbol">⛓</span><span class="creator-type">ENLACE PRINCIPAL</span></div>
+          <div class="creator-info"><h3>REDES RED166</h3><p>Centro principal de redes y comunidad.</p><div class="hub-preview"><div class="hub-logo">RED<span>166</span></div><strong>TODAS MIS REDES</strong><small>Accede a mis plataformas desde un solo enlace.</small><a class="btn primary small" target="_blank" rel="noopener" href="https://linkfly.to/RedesRed166">ABRIR LINKFLY ↗</a></div><div class="social-links"><a target="_blank" rel="noopener" href="https://linkfly.to/RedesRed166">ENLACE PRINCIPAL ↗</a></div></div>
+        </article>
+        <article class="creator-card yamucita-card">
+          <div class="creator-banner banner-yamu"><span class="creator-symbol">✧</span><span class="creator-type">COLABORACIÓN</span></div>
+          <div class="creator-info"><h3>YAMUCITA</h3><p>Perfil de colaboración / creadora.</p><div class="hub-preview yamu-preview"><div class="yamu-orb">Y</div><strong>DESCUBRE A YAMUCITA</strong><small>Visita su página para conocer su contenido.</small><a class="btn primary small" target="_blank" rel="noopener" href="https://esponsor.com/yamucita">VER PERFIL ↗</a></div><div class="social-links"><a target="_blank" rel="noopener" href="https://esponsor.com/yamucita">ESPONSOR ↗</a></div></div>
+        </article>
+      </div>
+      <div class="add-creator"><div><span class="eyebrow">LA LISTA SIGUE CRECIENDO</span><h3>¿EL PRÓXIMO CREADOR ERES TÚ?</h3><p>La web está preparada para sumar nuevos canales, redes y reproductores.</p></div><a class="btn ghost" href="https://linkfly.to/RedesRed166" target="_blank" rel="noopener">SOLICITAR ESPACIO ↗</a></div>
+    </section>
+
+    <section class="section community" id="comunidad"><div class="community-panel"><div><span class="eyebrow">CONECTA CON LA COMUNIDAD</span><h2>UN SOLO PORTAL.<br><em>ENERGÍA SIN LÍMITES.</em></h2><p>Guarda esta página y vuelve para descubrir nuevos creadores y contenido.</p></div><a class="btn primary" target="_blank" rel="noopener" href="https://linkfly.to/RedesRed166">IR A REDES RED166 ↗</a></div></section>
+  </main>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">RF</span><span>RYZE FENIX <b>ULTIMATE</b></span></a><p>© <span id="year"></span> RYZE FENIX ULTIMATE · Sitio de comunidad no oficial.</p><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+  <script src="script.js"></script>
+</body></html>

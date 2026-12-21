@@ -1,93 +1,26 @@
-# React + Vite + Hono + Cloudflare Workers
+# RYZE FENIX ULTIMATE — sitio web
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+## Cómo publicarlo
+1. Descomprime el ZIP.
+2. Sube el contenido de esta carpeta a la raíz de tu hosting (por ejemplo, Cloudflare Pages o GitHub Pages).
+3. Abre `index.html`.
 
-> [!NOTE]
-> This template is no longer maintained. For new projects, use [`react-starter-template`](https://github.com/cloudflare/templates/tree/main/react-starter-template) instead.
+## Contenido incluido
+- Diseño responsive con estética anime/3D, energía azul y violeta.
+- Logo entregado por el usuario.
+- Secciones de streams, clips, shorts y creadores.
+- ElTruenoZ: reproductor de Twitch y enlaces a Instagram.
+- Temibl3: reproductor de YouTube y enlaces a Twitch, TikTok y YouTube.
+- Linkfly RedesRed166 como enlace principal.
+- Yamucita: enlace a Esponsor.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+## Añadir creadores más adelante
+Duplica una tarjeta `<article class="creator-card">...</article>` dentro de `.creator-grid` en `index.html`.
+Cambia el nombre, descripción, enlaces y el contenido del bloque de vista previa/reproductor.
+Para Twitch, usa `data-twitch="nombre_del_canal"` en el iframe; `script.js` configura automáticamente el parámetro `parent` del dominio publicado.
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+## Importante sobre reproductores
+Las plataformas controlan sus propios reproductores y sus políticas. Twitch solo reproduce directos disponibles. Instagram y TikTok no ofrecen un reproductor oficial universal para incrustar una página de perfil completa; por eso se muestran accesos directos. YouTube puede no mostrar videos si el canal no permite la lista de subidas o no tiene contenido público disponible. Linkfly y Esponsor se enlazan directamente porque pueden bloquear la incrustación externa.
 
-<!-- dash-content-start -->
-
-🚀 Supercharge your web development with this powerful stack:
-
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-To start a new project with this template, run:
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
-```
-
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server with:
-
-```bash
-npm run dev
-```
-
-Your application will be available at [http://localhost:5173](http://localhost:5173).
-
-## Production
-
-Build your project for production:
-
-```bash
-npm run build
-```
-
-Preview your build locally:
-
-```bash
-npm run preview
-```
-
-Deploy your project to Cloudflare Workers:
-
-```bash
-npm run build && npm run deploy
-```
-
-Monitor your workers:
-
-```bash
-npx wrangler tail
-```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+## Licencia
+Este paquete es un desarrollo estático personalizado y no incluye una licencia de software con fecha de vencimiento. Puedes alojar y modificar estos archivos. Los servicios, marcas, reproductores y contenidos de terceros siguen sujetos a sus propias condiciones y derechos; este paquete no concede derechos sobre esos contenidos.
