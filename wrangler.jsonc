@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rojo166-creator-network",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-21",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [ { "binding": "CREATORS", "id": "REEMPLAZA_CON_TU_KV_NAMESPACE_ID" } ]
+}
