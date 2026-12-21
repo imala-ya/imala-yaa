@@ -1,0 +1,35 @@
+LICENCIA PERMANENTE DE USO — RYZE FENIX ULTIMATE
+Versión del paquete: 2.0
+Fecha de emisión: 20-12-2026
+
+1. ALCANCE
+Esta licencia cubre los archivos originales de código y estructura web incluidos en este paquete (HTML, CSS, JavaScript y documentación), creados para el proyecto RYZE FENIX ULTIMATE.
+
+2. PERMISO PERMANENTE
+Se concede al titular de este paquete un permiso no exclusivo, mundial, gratuito y sin fecha de vencimiento para:
+- usar y publicar el sitio web;
+- modificar, adaptar y mantener el código;
+- alojar el proyecto en sus propios servicios;
+- crear versiones y copias de respaldo del proyecto;
+- utilizar el nombre del proyecto y el diseño original creado para esta entrega dentro de su sitio.
+
+3. SIN SUSCRIPCIÓN NI CADUCIDAD
+Esta licencia no exige pagos recurrentes, activación en línea, clave de producto ni renovación periódica. No se incluye un mecanismo técnico de expiración.
+
+4. ELEMENTOS EXCLUIDOS
+Esta licencia NO transfiere ni concede derechos sobre:
+- videos, clips, streams, música, imágenes o publicaciones de terceros;
+- marcas, nombres comerciales, logos o personajes propiedad de terceros;
+- servicios, plataformas, APIs o reproductores externos;
+- el logo que el usuario haya aportado, salvo los derechos que el propio usuario tenga sobre él.
+
+5. CONTENIDO DE TERCEROS
+El uso de contenido de cada creador requiere permiso del titular cuando corresponda. Las autorizaciones deben documentarse por separado. Una autorización sin vencimiento solo tendrá el alcance que el creador acepte expresamente y seguirá sujeta a la legislación aplicable y a las condiciones de las plataformas.
+
+6. SIN GARANTÍA DE SERVICIOS EXTERNOS
+La disponibilidad de Twitch, YouTube, TikTok, Instagram, Cloudflare y otros servicios depende de sus respectivos proveedores. Esta licencia no garantiza que sus reproductores, enlaces o APIs permanezcan disponibles.
+
+7. CONSERVACIÓN
+Se recomienda conservar este archivo junto con el paquete original como constancia de los términos de licencia.
+
+Esta licencia es una declaración de permisos sobre los archivos originales incluidos en el paquete. No sustituye asesoría legal ni acredita derechos que el licenciante no posea.
