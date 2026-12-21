@@ -1,40 +1,50 @@
-# ROJO166 Website · Cloudflare Pages
+# RYZE FENIX ULTIMATE V4 — CREATOR EDITION
 
-## Incluye
-- `index.html`: web principal responsive, anime/gaming/IA, directos Kick y Twitch, YouTube y TikTok embed.
-- `admin.html`: editor visual de textos, perfiles, videos y novedades.
-- `content.json`: contenido inicial editable.
-- `site-config.js`: perfiles y URL de TikTok destacado.
-- `functions/api/content.js`: API Pages Functions para guardar contenido global en Cloudflare KV.
+Sitio anime/gaming rojo y negro, con efectos 3D, tarjetas por creador, enlaces de redes y reproductores por plataforma. Preparado para Cloudflare Pages + Pages Functions.
 
-## Publicar en Cloudflare Pages
-Sube todos los archivos y carpetas manteniendo su estructura al proyecto Pages.
+## Creadores incluidos
+- **ELTRUENOZ** — usa el emblema Ryze Fenix como logo de canal. Twitch e Instagram.
+- **TEMIBL3** — logo enviado; Twitch, TikTok y YouTube.
+- **ROJO166** — imagen enviada; Twitch, Kick y Linkfly (enlace principal de comunidad).
+- **YAMUCITA** — logo enviado; Twitch y Esponsor.
 
-## Activar el guardado online del editor
-1. En Cloudflare Dashboard → Workers & Pages → tu proyecto → Settings → Functions, crea un binding KV con variable `ROJO_CONTENT` y selecciona/crea un namespace KV.
-2. En Settings → Variables and Secrets, crea el secreto `ADMIN_PASSWORD` con una contraseña larga y única.
-3. Despliega de nuevo el proyecto.
-4. Abre `/admin.html`, escribe la contraseña y pulsa **Conectar y cargar**.
-5. Edita y pulsa **Guardar y publicar**. Los cambios quedan guardados en KV y `/api/content` los entrega a la web.
+## Vista previa y reproductores
+- Twitch y Kick ofrecen reproductor de canal dentro de la tarjeta. El reproductor puede aparecer sin emisión cuando el canal está desconectado.
+- YouTube, TikTok e Instagram no proporcionan un embed genérico fiable para cualquier perfil. En esos casos se muestra una vista previa informativa y el botón abre el canal/perfil oficial. Para insertar un video concreto, añade una URL de embed compatible en el campo `embed` del creador (por ejemplo `embed: {"YouTube":"https://www.youtube.com/embed/ID_DEL_VIDEO"}`).
+- Los reproductores de Twitch requieren que el dominio final esté permitido por el propio servicio; la web calcula `parent` automáticamente.
 
-Si no configuras KV, puedes cargar `content.json` en el editor, editar y descargar el nuevo `content.json`; reemplaza el archivo en el proyecto y vuelve a desplegar. La vista previa local solo afecta al navegador actual.
+## Publicación en Cloudflare Pages
+1. Extrae el ZIP y sube la carpeta `ryze-fenix-ultimate` (o su contenido) en **Workers & Pages → Create → Pages → Upload assets**.
+2. En el proyecto Pages ve a **Settings → Functions → KV namespace bindings**. Crea/selecciona un namespace y enlázalo con el nombre **`CREATORS`**.
+3. En **Settings → Variables and Secrets**, crea el secret **`ADMIN_TOKEN`** con una contraseña larga y privada.
+4. Guarda y vuelve a desplegar.
+5. Abre `https://TU-DOMINIO/admin.html`, pega el token y pulsa **Conectar y cargar**.
 
-## Reproductores y limitaciones
-- Twitch: player oficial; el dominio publicado se pasa como `parent` automáticamente.
-- Kick: player embebido `player.kick.com/Rojo166`.
-- YouTube: iframe del canal; para un video concreto se puede editar la lista de videos desde el panel.
-- TikTok: embed oficial del perfil y soporte de video individual mediante URL. La disponibilidad del embed depende de TikTok y sus permisos.
-- Starvios: se intenta mostrar el perfil en iframe y siempre se ofrece enlace directo. Si Starvios bloquea iframes o no ofrece player público, no es posible forzar reproducción dentro de la web; la reproducción debe abrirse en Starvios.
+## Agregar creadores después SIN volver a subir ZIP
+1. Abre `/admin.html` en tu web publicada.
+2. Conecta con el `ADMIN_TOKEN`.
+3. Pulsa **+ AÑADIR CREADOR** o edita el JSON.
+4. Completa un objeto como este (el `id` debe ser único):
 
-La fecha y el año de la portada se actualizan automáticamente cada día. Los feeds y estadísticas en vivo requieren APIs oficiales y credenciales; no se inventan datos ni se simulan directos.
+```json
+{
+  "id": "canal-nuevo",
+  "name": "CANAL NUEVO",
+  "tagline": "Gaming, streams y clips",
+  "avatar": "https://ejemplo.com/logo.webp",
+  "platforms": {
+    "Twitch": "https://www.twitch.tv/canal",
+    "Kick": "https://kick.com/canal",
+    "YouTube": "https://www.youtube.com/@canal",
+    "TikTok": "https://www.tiktok.com/@canal",
+    "Instagram": "https://www.instagram.com/canal/"
+  }
+}
+```
 
+5. Pulsa **Guardar cambios**. El sitio lee la lista desde Cloudflare KV; no necesitas generar ni cargar otro ZIP para los siguientes cambios.
 
-## Nueva sección: Red de creadores
-- La página incluye `#creadores` con tarjetas adaptables para múltiples creadores.
-- En `/admin.html`, el propietario puede agregar, editar o quitar perfiles desde el campo **Red de creadores**.
-- Formato por línea: `Nombre | Plataforma | Usuario | URL del canal | Descripción | URL de vista previa | URL de reproductor incrustado`.
-- Los campos de vista previa y reproductor son opcionales. Usa únicamente URLs HTTPS públicas y reproductores oficiales compatibles con inserción.
-- Los creadores se guardan dentro de `creators` en `content.json` o Cloudflare KV mediante el panel privado existente.
+**Importante:** el panel solo guarda de forma persistente cuando KV `CREATORS` y el secreto `ADMIN_TOKEN` están configurados. Sin esos dos ajustes, puedes ver la página con los cuatro creadores base, pero el panel no podrá guardar cambios. No publiques ni compartas tu token.
 
-## Publicación
-Sube el contenido completo del ZIP a Cloudflare Pages, conservando la carpeta `functions/api/content.js`. No se ha publicado automáticamente en tu cuenta: el ZIP es el paquete listo para desplegar.
+## Licencia
+El código de este paquete se entrega bajo MIT, sin fecha de vencimiento ni suscripción. Consulta `LICENSE.txt`. Esta licencia no transfiere derechos sobre marcas, logos, nombres ni videos de terceros.
