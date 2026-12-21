@@ -1,26 +1,50 @@
-# RYZE FENIX ULTIMATE — sitio web
+# RYZE FENIX ULTIMATE V4 — CREATOR EDITION
 
-## Cómo publicarlo
-1. Descomprime el ZIP.
-2. Sube el contenido de esta carpeta a la raíz de tu hosting (por ejemplo, Cloudflare Pages o GitHub Pages).
-3. Abre `index.html`.
+Sitio anime/gaming rojo y negro, con efectos 3D, tarjetas por creador, enlaces de redes y reproductores por plataforma. Preparado para Cloudflare Pages + Pages Functions.
 
-## Contenido incluido
-- Diseño responsive con estética anime/3D, energía azul y violeta.
-- Logo entregado por el usuario.
-- Secciones de streams, clips, shorts y creadores.
-- ElTruenoZ: reproductor de Twitch y enlaces a Instagram.
-- Temibl3: reproductor de YouTube y enlaces a Twitch, TikTok y YouTube.
-- Linkfly RedesRed166 como enlace principal.
-- Yamucita: enlace a Esponsor.
+## Creadores incluidos
+- **ELTRUENOZ** — usa el emblema Ryze Fenix como logo de canal. Twitch e Instagram.
+- **TEMIBL3** — logo enviado; Twitch, TikTok y YouTube.
+- **ROJO166** — imagen enviada; Twitch, Kick y Linkfly (enlace principal de comunidad).
+- **YAMUCITA** — logo enviado; Twitch y Esponsor.
 
-## Añadir creadores más adelante
-Duplica una tarjeta `<article class="creator-card">...</article>` dentro de `.creator-grid` en `index.html`.
-Cambia el nombre, descripción, enlaces y el contenido del bloque de vista previa/reproductor.
-Para Twitch, usa `data-twitch="nombre_del_canal"` en el iframe; `script.js` configura automáticamente el parámetro `parent` del dominio publicado.
+## Vista previa y reproductores
+- Twitch y Kick ofrecen reproductor de canal dentro de la tarjeta. El reproductor puede aparecer sin emisión cuando el canal está desconectado.
+- YouTube, TikTok e Instagram no proporcionan un embed genérico fiable para cualquier perfil. En esos casos se muestra una vista previa informativa y el botón abre el canal/perfil oficial. Para insertar un video concreto, añade una URL de embed compatible en el campo `embed` del creador (por ejemplo `embed: {"YouTube":"https://www.youtube.com/embed/ID_DEL_VIDEO"}`).
+- Los reproductores de Twitch requieren que el dominio final esté permitido por el propio servicio; la web calcula `parent` automáticamente.
 
-## Importante sobre reproductores
-Las plataformas controlan sus propios reproductores y sus políticas. Twitch solo reproduce directos disponibles. Instagram y TikTok no ofrecen un reproductor oficial universal para incrustar una página de perfil completa; por eso se muestran accesos directos. YouTube puede no mostrar videos si el canal no permite la lista de subidas o no tiene contenido público disponible. Linkfly y Esponsor se enlazan directamente porque pueden bloquear la incrustación externa.
+## Publicación en Cloudflare Pages
+1. Extrae el ZIP y sube la carpeta `ryze-fenix-ultimate` (o su contenido) en **Workers & Pages → Create → Pages → Upload assets**.
+2. En el proyecto Pages ve a **Settings → Functions → KV namespace bindings**. Crea/selecciona un namespace y enlázalo con el nombre **`CREATORS`**.
+3. En **Settings → Variables and Secrets**, crea el secret **`ADMIN_TOKEN`** con una contraseña larga y privada.
+4. Guarda y vuelve a desplegar.
+5. Abre `https://TU-DOMINIO/admin.html`, pega el token y pulsa **Conectar y cargar**.
+
+## Agregar creadores después SIN volver a subir ZIP
+1. Abre `/admin.html` en tu web publicada.
+2. Conecta con el `ADMIN_TOKEN`.
+3. Pulsa **+ AÑADIR CREADOR** o edita el JSON.
+4. Completa un objeto como este (el `id` debe ser único):
+
+```json
+{
+  "id": "canal-nuevo",
+  "name": "CANAL NUEVO",
+  "tagline": "Gaming, streams y clips",
+  "avatar": "https://ejemplo.com/logo.webp",
+  "platforms": {
+    "Twitch": "https://www.twitch.tv/canal",
+    "Kick": "https://kick.com/canal",
+    "YouTube": "https://www.youtube.com/@canal",
+    "TikTok": "https://www.tiktok.com/@canal",
+    "Instagram": "https://www.instagram.com/canal/"
+  }
+}
+```
+
+5. Pulsa **Guardar cambios**. El sitio lee la lista desde Cloudflare KV; no necesitas generar ni cargar otro ZIP para los siguientes cambios.
+
+**Importante:** el panel solo guarda de forma persistente cuando KV `CREATORS` y el secreto `ADMIN_TOKEN` están configurados. Sin esos dos ajustes, puedes ver la página con los cuatro creadores base, pero el panel no podrá guardar cambios. No publiques ni compartas tu token.
 
 ## Licencia
-Este paquete es un desarrollo estático personalizado y no incluye una licencia de software con fecha de vencimiento. Puedes alojar y modificar estos archivos. Los servicios, marcas, reproductores y contenidos de terceros siguen sujetos a sus propias condiciones y derechos; este paquete no concede derechos sobre esos contenidos.
+El código de este paquete se entrega bajo MIT, sin fecha de vencimiento ni suscripción. Consulta `LICENSE.txt`. Esta licencia no transfiere derechos sobre marcas, logos, nombres ni videos de terceros.
