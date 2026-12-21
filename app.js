@@ -1,50 +1,46 @@
-const seedCreators = [
- {id:"eltruenoz",name:"ELTRUENOZ",tagline:"Ryze Fenix · Streams y contenido",avatar:"/assets/eltruenoz-logo.webp",platforms:{Twitch:"https://www.twitch.tv/eltruenoz/",Instagram:"https://www.instagram.com/ELTRUENOZ/"}},
- {id:"temibl3",name:"TEMIBL3",tagline:"Gaming, TikTok y YouTube",avatar:"/assets/temibl3-user.webp",platforms:{Twitch:"https://www.twitch.tv/temibl3/",TikTok:"https://www.tiktok.com/@temi8855",YouTube:"https://www.youtube.com/@tem1bl3"}},
- {id:"rojo166",name:"ROJO166",tagline:"Redes y directos",avatar:"/assets/rojo166-user.webp",platforms:{Twitch:"https://twitch.tv/Rojo166",Kick:"https://kick.com/Rojo166",Redes:"https://linkfly.to/RedesRed166"}},
- {id:"yamucita",name:"YAMUCITA",tagline:"Streams y comunidad",avatar:"/assets/yamucita-user.webp",platforms:{Twitch:"https://twitch.tv/yamucita",Esponsor:"https://esponsor.com/yamucita"}}
-];
-const grid=document.querySelector("#creator-grid");
-document.querySelector("#year").textContent=new Date().getFullYear();
-const labelFor={Twitch:"TWITCH",YouTube:"YOUTUBE",TikTok:"TIKTOK",Instagram:"INSTAGRAM",Kick:"KICK",Redes:"REDES",Esponsor:"ESPONSOR"};
-function twitchChannel(url){try{const u=new URL(url);if(!u.hostname.includes("twitch.tv"))return null;return u.pathname.split("/").filter(Boolean)[0]||null}catch{return null}}
-function makePreview(c,platform){
- const url=c.platforms?.[platform]||"";
- if(platform==="Twitch"){const ch=twitchChannel(url);if(!ch)return null;return `https://player.twitch.tv/?channel=${encodeURIComponent(ch)}&parent=${encodeURIComponent(location.hostname)}&muted=true`}
- if(platform==="Kick"){try{const ch=new URL(url).pathname.split("/").filter(Boolean).pop();return ch?`https://player.kick.com/${encodeURIComponent(ch)}`:null}catch{return null}}
- if(platform==="YouTube"&&c.embed?.YouTube)return c.embed.YouTube;
- if(platform==="TikTok"&&c.embed?.TikTok)return c.embed.TikTok;
- if(platform==="Instagram"&&c.embed?.Instagram)return c.embed.Instagram;
- return null;
-}
-function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
-function renderCreators(creators){
- grid.innerHTML="";
- document.querySelector("#creator-count").textContent=String(creators.length).padStart(2,"0");
- if(!creators.length){grid.innerHTML='<div class="loading">PRONTO LLEGARÁN NUEVOS CREADORES.</div>';return}
- creators.forEach((c,i)=>{
-  const platforms=Object.keys(c.platforms||{});const first=platforms[0];
-  const card=document.createElement("article");card.className="creator-card";
-  const info=document.createElement("div");info.className="creator-info";
-  const left=document.createElement("div");left.className="creator-title";const avatar=document.createElement("img");avatar.className="creator-avatar";avatar.src=c.avatar||"/assets/default-creator.svg";avatar.alt=`Logo de ${c.name||"creador"}`;avatar.onerror=()=>{avatar.src="/assets/default-creator.svg"};const titleBox=document.createElement("div");const h=document.createElement("h3");h.textContent=c.name||"CREADOR";const p=document.createElement("p");p.textContent=c.tagline||"Creador de contenido";titleBox.append(h,p);left.append(avatar,titleBox);
-  const badge=document.createElement("span");badge.className="creator-badge";badge.textContent="CREATOR 0"+(i+1);info.append(left,badge);
-  const player=document.createElement("div");player.className="player-wrap";
-  const tabs=document.createElement("div");tabs.className="platform-tabs";
-  const links=document.createElement("div");links.className="creator-links";
-  function show(platform){
-   player.innerHTML="";const embed=makePreview(c,platform);
-   if(embed){const frame=document.createElement("iframe");frame.src=embed;frame.title=`Vista previa ${c.name} en ${platform}`;frame.allow="autoplay; fullscreen; picture-in-picture";frame.allowFullscreen=true;player.append(frame)}
-   else{const box=document.createElement("div");box.className="player-placeholder";const inner=document.createElement("div");const strong=document.createElement("strong");strong.textContent=`VISTA PREVIA · ${platform.toUpperCase()}`;const span=document.createElement("span");span.textContent=platform==="TikTok"||platform==="Instagram"||platform==="Esponsor"||platform==="Redes"||platform==="YouTube"?"Abre el perfil o canal oficial desde el botón inferior. Esta plataforma no permite insertar un reproductor genérico de perfil de forma fiable.":"El reproductor aparecerá cuando el canal tenga una emisión disponible.";const go=document.createElement("a");go.className="preview-open";go.href=safeUrl(url);go.target="_blank";go.rel="noopener";go.textContent="ABRIR CONTENIDO ↗";inner.append(strong,span,go);box.append(inner);player.append(box)}
-   [...tabs.children].forEach(b=>b.classList.toggle("active",b.dataset.platform===platform));
-  }
-  platforms.forEach(platform=>{const b=document.createElement("button");b.type="button";b.dataset.platform=platform;b.textContent=labelFor[platform]||platform.toUpperCase();b.addEventListener("click",()=>show(platform));tabs.append(b);
-   const a=document.createElement("a");a.href=safeUrl(c.platforms[platform]);a.target="_blank";a.rel="noopener";a.textContent=(labelFor[platform]||platform.toUpperCase())+" ↗";links.append(a);
+(() => {
+  const cfg = window.SITE_CONFIG || { creators: [], clips: [] };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = (url) => {
+    try { const u = new URL(url); return ["https:","http:"].includes(u.protocol) ? u.href : "#"; }
+    catch { return "#"; }
+  };
+  const parent = location.hostname || "localhost";
+  const creatorGrid = $("#creator-grid");
+  creatorGrid.innerHTML = (cfg.creators || []).map(c => `
+    <article class="creator-card">
+      <div class="creator-top">
+        <img class="creator-avatar" src="${esc(c.avatar || "assets/ryze-fenix-logo.jpg")}" alt="Logo ${esc(c.name)}" onerror="this.src='assets/ryze-fenix-logo.jpg'">
+        <div><div class="creator-tag">${esc(c.tag || "CREADOR")}</div><h3 class="creator-name">${esc(c.name)}</h3><p class="creator-bio">${esc(c.bio || "")}</p></div>
+      </div>
+      <div class="socials">${(c.socials || []).map(s => `<a class="social-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>
+      <div class="creator-live"><span>CREATOR PROFILE · ${esc(c.id)}</span><a href="${esc(safeUrl((c.socials || [])[0]?.url || "#"))}" target="_blank" rel="noopener">VISITAR CANAL ↗</a></div>
+    </article>`).join("");
+
+  const liveCreators = (cfg.creators || []).filter(c => c.twitch);
+  $("#live-grid").innerHTML = liveCreators.map(c => `
+    <article class="live-card">
+      <div class="live-card-head"><b>${esc(c.name)}</b><span>● TWITCH PLAYER</span></div>
+      <div class="player-wrap"><iframe src="https://player.twitch.tv/?channel=${encodeURIComponent(c.twitch)}&parent=${encodeURIComponent(parent)}&muted=true" allowfullscreen="true" scrolling="no" title="Directo de ${esc(c.name)}"></iframe></div>
+    </article>`).join("") || `<div class="player-placeholder">Aún no hay canales configurados.</div>`;
+
+  $("#clip-grid").innerHTML = (cfg.clips || []).map(c => {
+    let embed = "";
+    if (c.embedUrl) {
+      const u = safeUrl(c.embedUrl);
+      embed = `<iframe src="${esc(u)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" title="${esc(c.title)}"></iframe>`;
+    } else {
+      embed = `<div class="clip-placeholder"><b>${esc(c.platform)}</b><span>VISTA PREVIA DISPONIBLE AL AÑADIR UN VIDEO</span></div>`;
+    }
+    return `<article class="clip-card"><div class="clip-frame">${embed}</div><h3>${esc(c.title)}</h3><p>Abre el perfil o configura un enlace de video individual para mostrarlo aquí.</p><a class="clip-link" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">ABRIR PLATAFORMA ↗</a></article>`;
+  }).join("");
+
+  $("#year").textContent = new Date().getFullYear();
+  const toggle = $(".menu-toggle"), nav = $(".nav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
   });
-  card.append(info,player,tabs,links);grid.append(card);if(first)show(first);
- });
-}
-async function loadCreators(){
- try{const r=await fetch("/api/creators",{headers:{Accept:"application/json"}});if(!r.ok)throw Error("API");const data=await r.json();renderCreators(Array.isArray(data.creators)?data.creators:seedCreators)}
- catch{renderCreators(seedCreators)}
-}
-loadCreators();
+  nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+})();
