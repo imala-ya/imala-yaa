@@ -1,0 +1,37 @@
+ROJO166 — PAQUETE PARA CLOUDFLARE WORKERS
+========================================
+Vista previa pública actual:
+https://lasexta-ima.lasexta.workers.dev/
+
+El paquete mantiene la identidad ROJO166 en rojo/negro, los reproductores
+incrustados de Kick y Twitch, enlaces a redes, comunidad, proyectos y
+el feed de las últimas publicaciones públicas de YouTube.
+
+ACTUALIZACIÓN AUTOMÁTICA
+- /api/youtube consulta los canales @Rojo166 y @Rojoamvs.
+- El resultado se almacena en caché durante 24 horas; después se renueva
+  cuando llega la siguiente consulta.
+- La página muestra la fecha/hora de la consulta del feed.
+- Los directos se muestran en reproductores incrustados. La disponibilidad
+  depende de que Kick/Twitch permitan el embed y de que el canal transmita.
+
+IMPORTANTE SOBRE DATOS EN TIEMPO REAL
+Los números de seguidores configurados son las últimas cifras compartidas,
+no un contador en vivo. Para estadísticas exactas y estados de directo
+verificados se necesitan las API oficiales/credenciales de cada plataforma.
+Instagram y TikTok no entregan todas las publicaciones automáticamente
+sin conectar sus APIs o un proveedor autorizado.
+
+PUBLICAR EN EL WORKER EXISTENTE (lasexta-ima)
+1. Descomprime este ZIP.
+2. Instala Node.js y Wrangler si vas a desplegar desde tu PC.
+3. Abre una terminal dentro de esta carpeta (donde está wrangler.jsonc).
+4. Ejecuta: npx wrangler login
+5. Ejecuta: npx wrangler deploy
+6. Abre la vista previa pública indicada arriba y verifica el sitio.
+
+Para revisar cambios sin reemplazar producción, utiliza Wrangler Preview:
+consulta https://developers.cloudflare.com/workers/previews/.
+
+EDITAR ENLACES Y CIFRAS
+Modifica site-data.js. No coloques claves API privadas en archivos públicos.
