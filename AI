@@ -1,0 +1,36 @@
+```json
+{
+  "titulo": "El precio de la sangre",
+  "duracion": "10 segundos",
+  "estilo": "SHONEN EXTREMADAMENTE OSCURO, anime japonés 3D cinematográfico, horror psicológico y fantasía oscura.",
+  "personajes": ["Ren Akatsuki", "Eclipse", "Umbra"],
+  "continuidad": "Mantener absolutamente todos los diseños, voces, vestimentas y apariencias originales.",
+  "escenario": "Avenida destruida, cielo carmesí y grietas dimensionales.",
+  "secuencia": [
+    {
+      "tiempo": "0-3",
+      "accion": "Ren consigue liberar una enorme descarga carmesí, pero su cuerpo comienza a debilitarse."
+    },
+    {
+      "tiempo": "3-7",
+      "accion": "Eclipse observa cómo la energía de Ren consume lentamente su fuerza. Umbra aparece como una silueta en una dimensión distante."
+    },
+    {
+      "tiempo": "7-10",
+      "accion": "Ren cae de rodillas y una voz interior le susurra que el poder siempre exige un precio."
+    }
+  ],
+  "dialogos": [
+    {
+      "personaje": "Umbra",
+      "texto": "La sangre siempre reclama lo que le pertenece."
+    },
+    {
+      "personaje": "Ren",
+      "texto": "No... voy a convertirme en tu monstruo."
+    }
+  ],
+  "audio": "Orquesta apocalíptica, latidos lentos, coros demoníacos y viento sobrenatural.",
+  "camara": "Primer plano de Ren, corte a Eclipse y plano final de Umbra.",
+  "final": "Pantalla negra. Texto: CONTINUARÁ..."
+}
