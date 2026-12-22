@@ -1,0 +1,307 @@
+# 🚀 PROMPT MAESTRO – IMALAYA ANIME 3D MULTIMEDIA
+
+## 1. PROYECTO PRINCIPAL
+
+Actualiza y transforma completamente mi página web actual:
+
+https://imala-yaa.lasexta.workers.dev/
+
+Quiero convertirla en una plataforma multimedia profesional llamada **IMALAYA – ANIME STREAMING UNIVERSE**.
+
+IMPORTANTE:
+- Mantener la página web existente y actualizarla sobre su estructura actual.
+- No eliminar funcionalidades que ya funcionan.
+- Conservar los contenidos y creadores existentes.
+- Mejorar el diseño, rendimiento, navegación y experiencia.
+- Todo debe funcionar realmente, no ser solamente una maqueta visual.
+
+## 2. DISEÑO VISUAL ÉPICO
+
+Crear una interfaz moderna con:
+
+- Diseño anime japonés cinematográfico en 3D.
+- Colores rojo, negro, blanco y detalles luminosos.
+- Animaciones 3D y efectos de profundidad.
+- Fondos dinámicos con partículas y energía.
+- Transiciones cinematográficas.
+- Tarjetas interactivas con efectos al pasar el cursor.
+- Iluminación futurista y efectos neón.
+- Diseño adaptable a PC, tablets y móviles.
+- Interfaz moderna inspirada en plataformas de streaming.
+
+## 3. SECCIONES PRINCIPALES
+
+Crear las siguientes secciones:
+
+1. Inicio.
+2. Directos en vivo.
+3. Streams anteriores.
+4. Clips.
+5. Shorts.
+6. TikTok.
+7. YouTube.
+8. Instagram.
+9. Creadores de contenido.
+10. Anime y entretenimiento.
+11. Redes sociales.
+12. Panel de administración privado.
+
+## 4. SECCIÓN DE CREADORES DE CONTENIDO
+
+Crear una sección exclusiva llamada:
+
+# 🌟 NUESTROS CREADORES
+
+Cada creador debe tener su propia tarjeta profesional con:
+
+- Logo o fotografía de perfil.
+- Nombre del creador.
+- Plataforma correspondiente.
+- Descripción.
+- Botones de redes sociales.
+- Vista previa multimedia.
+- Reproductor individual.
+- Estado en directo cuando la plataforma lo permita.
+- Clips y vídeos disponibles.
+- Acceso directo a sus canales.
+
+Cada creador debe tener su propia página o perfil individual.
+
+## 5. CREADORES QUE DEBEN ESTAR INCLUIDOS
+
+### ROJO166 – CREADOR PRINCIPAL
+
+Mi perfil debe aparecer como el creador principal y tener mayor protagonismo en la página.
+
+Twitch:
+https://twitch.tv/Rojo166
+
+Kick:
+https://kick.com/Rojo166
+
+Redes principales:
+https://linkfly.to/RedesRed166
+
+Mostrar:
+- Logo Rojo166.
+- Identidad roja y negra.
+- Vista previa de Twitch.
+- Reproductor de Twitch.
+- Acceso a Kick.
+- Acceso a todas mis redes mediante Linkfly.
+- Clips y vídeos disponibles.
+
+### ELTRUENOZ
+
+Twitch:
+https://www.twitch.tv/eltruenoz/
+
+Instagram:
+https://www.instagram.com/ELTRUENOZ
+
+Mostrar su logo, perfil, vista previa, reproductor y enlaces a sus redes.
+
+### TEMIBL3
+
+Twitch:
+https://www.twitch.tv/temibl3/
+
+TikTok:
+https://www.tiktok.com/@temi8855
+
+YouTube:
+https://www.youtube.com/@tem1bl3
+
+Mostrar su logo, perfil, vídeos, clips, reproductores y enlaces correspondientes.
+
+### YAMUCITA
+
+Twitch:
+https://www.twitch.tv/yamucita
+
+Esponsor:
+https://esponsor.com/yamucita
+
+Mostrar su logo, perfil, vista previa de Twitch, reproductor y enlaces.
+
+## 6. REPRODUCTORES Y VISTAS PREVIAS
+
+Cada creador debe tener reproductores independientes.
+
+Implementar:
+- Twitch Player integrado.
+- YouTube Player integrado.
+- TikTok Embed.
+- Instagram Embed cuando esté disponible.
+- Reproductores de vídeos y clips.
+- Vista previa de contenido.
+- Botón para ampliar reproductores.
+- Controles de reproducción.
+- Diseño responsive.
+
+IMPORTANTE:
+No mostrar reproductores vacíos ni contenido falso.
+
+Si una plataforma no permite reproducir un contenido mediante integración externa, mostrar una vista previa y un botón para abrir el contenido original.
+
+Los reproductores deben utilizar correctamente los dominios autorizados y los requisitos de integración de cada plataforma.
+
+No reproducir automáticamente varios directos con sonido.
+
+## 7. LOGOS E IDENTIDAD DE LOS CREADORES
+
+Cada creador debe mostrar su logo correspondiente.
+
+Utilizar:
+- Logo de Twitch.
+- Logo de Kick.
+- Logo de YouTube.
+- Logo de TikTok.
+- Logo de Instagram.
+- Logo de Esponsor.
+- Logos personalizados de cada creador.
+
+Los logos deben aparecer en las tarjetas, perfiles, reproductores y botones de redes sociales.
+
+No inventar logos oficiales ni sustituirlos por imágenes incorrectas.
+
+Permitir que el administrador pueda subir o cambiar los logos.
+
+## 8. SISTEMA PARA AGREGAR CREADORES SIN SUBIR ZIP
+
+ESTA ES UNA DE LAS FUNCIONES MÁS IMPORTANTES.
+
+Crear un sistema dinámico de administración de creadores.
+
+Quiero poder agregar nuevos creadores directamente desde la página web sin volver a descargar ni subir archivos ZIP.
+
+Crear un panel privado llamado:
+
+# IMALAYA OWNER PANEL
+
+Funciones:
+
+- Agregar creador.
+- Editar creador.
+- Eliminar creador.
+- Subir logo.
+- Cambiar fotografía.
+- Agregar Twitch.
+- Agregar Kick.
+- Agregar YouTube.
+- Agregar TikTok.
+- Agregar Instagram.
+- Agregar otras plataformas.
+- Agregar descripción.
+- Activar o desactivar perfiles.
+- Destacar creadores.
+- Cambiar orden de aparición.
+- Añadir vídeos y clips.
+- Configurar enlaces.
+- Guardar cambios inmediatamente.
+
+Los cambios deben actualizarse automáticamente en la página pública sin tener que modificar el código fuente.
+
+## 9. BASE DE DATOS DINÁMICA
+
+Implementar una base de datos persistente mediante Cloudflare D1 o una alternativa compatible.
+
+Guardar:
+- Creadores.
+- Nombres.
+- Logos.
+- Fotografías.
+- Redes sociales.
+- Enlaces.
+- Vídeos.
+- Clips.
+- Configuración.
+- Categorías.
+- Orden de visualización.
+
+Crear una API administrativa segura para gestionar los datos.
+
+La información debe mantenerse aunque se actualice la página o se publique una nueva versión del proyecto.
+
+## 10. SEGURIDAD Y PRIVACIDAD
+
+Crear un panel administrativo exclusivo para el propietario.
+
+- Inicio de sesión privado.
+- Usuario y contraseña.
+- Código de seguridad adicional.
+- Protección de rutas administrativas.
+- Validación de permisos en el servidor.
+- Protección contra modificaciones de visitantes.
+- Sesiones seguras.
+- Cierre de sesión.
+- Los visitantes solamente pueden visualizar y reproducir contenido.
+
+No guardar contraseñas directamente en JavaScript ni en archivos públicos.
+
+## 11. LICENCIA PERPETUA
+
+Crear un sistema de licencia de uso perpetuo para el proyecto IMALAYA.
+
+Características:
+- Sin fecha de vencimiento.
+- Sin renovaciones obligatorias.
+- Sin suscripciones obligatorias.
+- Sin bloqueos automáticos por tiempo.
+- Identificador de licencia.
+- Información de propiedad del proyecto.
+- Documento de condiciones de uso.
+
+La licencia debe aplicarse al código y componentes propios del proyecto. Respetar las licencias y condiciones independientes de plataformas, marcas, imágenes y contenidos de terceros.
+
+## 12. MEJORAS ADICIONALES
+
+Añadir:
+- Buscador de creadores.
+- Filtros por plataforma.
+- Categorías.
+- Favoritos locales.
+- Sección de novedades.
+- Carruseles animados.
+- Recomendaciones.
+- Diseño de tarjetas 3D.
+- Optimización de imágenes.
+- Carga progresiva.
+- SEO.
+- Modo de bajo consumo.
+- Sistema de notificaciones visuales.
+
+## 13. TECNOLOGÍA Y COMPATIBILIDAD
+
+La página debe seguir funcionando en Cloudflare Workers.
+
+Utilizar tecnologías compatibles:
+- HTML5.
+- CSS3.
+- JavaScript.
+- Cloudflare Workers.
+- Cloudflare D1.
+- Cloudflare R2 para imágenes y archivos cuando sea necesario.
+- API REST segura.
+
+Mantener un rendimiento excelente y evitar dependencias innecesarias.
+
+## 14. RESULTADO FINAL
+
+Quiero una plataforma multimedia profesional, futurista y espectacular.
+
+Debe incluir todos los creadores mencionados, sus respectivos logos, reproductores, vistas previas y redes sociales.
+
+La página pública debe ser completamente visual e interactiva.
+
+El propietario debe poder administrar todos los contenidos desde IMALAYA OWNER PANEL.
+
+**OBJETIVO FINAL:**
+
+Crear una plataforma multimedia anime 3D que pueda crecer indefinidamente, agregando nuevos creadores, canales, vídeos, clips y redes sociales directamente desde el panel de administración, sin volver a subir archivos ZIP ni reconstruir la página.
+
+No entregar solamente una demostración. Implementar las funcionalidades reales, probarlas y corregir los errores antes de finalizar.
+
+Nombre del proyecto: IMALAYA ANIME STREAMING UNIVERSE.
+
+Creador principal: ROJO166.
